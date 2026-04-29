@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Slots</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="module-page">
+    <div class="module-card">
+      <div class="module-header">
+        <h1 id="pageTitle">Time Slots</h1>
+        <a href="admin-dashboard.html" class="link">Back to Dashboard</a>
+      </div>
+      <form id="moduleForm">
+        <div id="moduleInputs"></div>
+        <div class="module-actions">
+          <button class="module-btn primary" type="submit">Add Time Slot</button>
+        </div>
+      </form>
+      <table class="module-table">
+        <thead><tr id="moduleHeaderRow"></tr></thead>
+        <tbody id="moduleTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    window.MODULE_CONFIG = {
+      title: "Time Slots Module",
+      storageKey: "timeSlots",
+      fields: [
+        { name: "slotName", label: "Slot", placeholder: "Example: Period 1" },
+        { name: "startTime", label: "Start Time", placeholder: "Example: 09:00" },
+        { name: "endTime", label: "End Time", placeholder: "Example: 09:50" }
+      ]
+    };
+  </script>
+  <script src="module-crud.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="module-page">
+    <div class="module-card">
+      <div class="module-header">
+        <h1 id="pageTitle">Faculty</h1>
+        <a href="admin-dashboard.html" class="link">Back to Dashboard</a>
+      </div>
+      <form id="moduleForm">
+        <div id="moduleInputs"></div>
+        <div class="module-actions">
+          <button class="module-btn primary" type="submit">Add Faculty</button>
+        </div>
+      </form>
+      <table class="module-table">
+        <thead><tr id="moduleHeaderRow"></tr></thead>
+        <tbody id="moduleTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    window.MODULE_CONFIG = {
+      title: "Faculty Module",
+      storageKey: "facultyMembers",
+      fields: [
+        { name: "facultyName", label: "Faculty Name", placeholder: "Example: Dr. Kumar" },
+        { name: "facultyEmail", label: "Email", placeholder: "Example: kumar@college.edu" },
+        { name: "facultyPassword", label: "Password", placeholder: "Set faculty login password" },
+        { name: "departmentCode", label: "Department Code", placeholder: "Example: CSE" },
+        { name: "subjectsHandled", label: "Subjects", placeholder: "Example: DS, DBMS" }
+      ]
+    };
+  </script>
+  <script src="module-crud.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Timetable Management - Admin Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <header class="card-header">
+        <img src="logo.png" alt="College Logo" class="logo admin-logo" />
+        <h1 class="title">Timetable Management</h1>
+        <p class="subtitle">Admin Login</p>
+      </header>
+
+      <form class="card-body" id="loginForm">
+        <div class="field">
+          <label for="email">EMAIL ADDRESS</label>
+          <div class="input-wrapper">
+            <span class="input-icon">&#9993;</span>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter email address"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">PASSWORD</label>
+          <div class="input-wrapper">
+            <span class="input-icon">&#128274;</span>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              required
+            />
+            <button type="button" class="toggle-password" id="togglePassword">
+              &#128065;
+            </button>
+          </div>
+        </div>
+
+        <div class="extra-row">
+          <a href="#" class="link">FORGOT PASSWORD?</a>
+        </div>
+
+        <button type="submit" class="primary-btn">SIGN IN</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin-auth.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = document.getElementById("email").value;
+      var password = document.getElementById("password").value;
+      if (window.validateAdmin && window.validateAdmin(email, password)) {
+        window.location.href = "admin-dashboard.html";
+      } else {
+        alert("Invalid email or password.");
+      }
+    });
+  </script>
+</body>
+</html>

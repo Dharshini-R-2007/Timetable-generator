@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+  <!-- Use the same base styles file; dashboard also adds its own styles -->
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Icon font for simple icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    :root {
+      --bg-body: #f3f4f6;
+      --bg-card: #ffffff;
+      --border-subtle: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --primary: rgb(47, 68, 234);
+      --primary-soft: rgba(47, 68, 234, 0.1);
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .dashboard-app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1f2933;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      color: #4b5563;
+      font-size: 1rem;
+    }
+
+    .icon-btn:hover {
+      background-color: #f3f4f6;
+    }
+
+    .dashboard-content {
+      flex: 1;
+      padding: 32px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      display: block;
+      background-color: var(--bg-card);
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .card-text {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <h2 class="topbar-title">Admin Dashboard</h2>
+      <div class="topbar-actions">
+        <button class="icon-btn" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+        <button class="icon-btn" aria-label="User">
+          <i class="fa-regular fa-user"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="dashboard-content">
+      <section class="cards-grid">
+        <a href="faculty-management.html" class="card">
+          <div class="card-icon">
+            <i class="fa-solid fa-user-group"></i>
+          </div>
+          <h3 class="card-title">Faculty</h3>
+          <p class="card-text">
+            Manage faculty members, their departments, and subjects
+          </p>
+        </a>
+
+        <a href="departments.html" class="card">
+          <div class="card-icon">
+            <i class="fa-solid fa-building-columns"></i>
+          </div>
+          <h3 class="card-title">Departments</h3>
+          <p class="card-text">
+            Organize and manage academic departments
+          </p>
+        </a>
+
+        <a href="subjects.html" class="card">
+          <div class="card-icon">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <h3 class="card-title">Subjects</h3>
+          <p class="card-text">
+            Manage subjects, courses, and curriculum
+          </p>
+        </a>
+
+        <a href="students.html" class="card">
+          <div class="card-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="card-title">Students / Sections</h3>
+          <p class="card-text">
+            Manage student sections and class divisions
+          </p>
+        </a>
+
+        <a href="rooms.html" class="card">
+          <div class="card-icon">
+            <i class="fa-solid fa-door-open"></i>
+          </div>
+          <h3 class="card-title">Rooms</h3>
+          <p class="card-text">
+            Manage classrooms, labs, and facilities
+          </p>
+        </a>
+
+        <a href="timeslots.html" class="card">
+          <div class="card-icon">
+            <i class="fa-regular fa-clock"></i>
+          </div>
+          <h3 class="card-title">Time Slots</h3>
+          <p class="card-text">
+            Configure time periods and scheduling slots
+          </p>
+        </a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
+

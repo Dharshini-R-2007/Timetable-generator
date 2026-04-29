@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Student Details</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="student-page">
+    <div class="student-card">
+      <h1 class="student-card-title">Add Student Details</h1>
+
+      <form id="addStudentForm">
+
+        <div class="student-field">
+          <label for="rollNumber" class="student-label">Roll Number</label>
+          <input
+            type="text"
+            id="rollNumber"
+            class="student-input"
+            placeholder="Enter roll number"
+            required
+          />
+        </div>
+
+        <div class="student-field">
+          <label for="studentPassword" class="student-label">Password</label>
+          <input
+            type="password"
+            id="studentPassword"
+            class="student-input"
+            placeholder="Create a password"
+            required
+          />
+        </div>
+        <div class="student-field">
+          <label for="studentClass" class="student-label">Class / Section</label>
+          <input
+            type="text"
+            id="studentClass"
+            class="student-input"
+            placeholder="Example: CSE-A"
+            required
+          />
+        </div>
+
+        <button type="submit" class="student-submit">
+          Register
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="supabase.js"></script>
+
+<script src="student-register.js"></script>
+</body>
+</html>

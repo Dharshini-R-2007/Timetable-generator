@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Timetable Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="generator-page">
+    <div class="generator-card">
+      <header class="generator-header">
+        <h1>Faculty Timetable Generator</h1>
+        <p id="facultyWelcome">Create timetable by entering subjects.</p>
+      </header>
+
+      <form id="timetableForm" class="generator-form">
+        <div class="field">
+          <label for="className">Class / Section</label>
+          <input
+            id="className"
+            type="text"
+            class="student-input"
+            placeholder="Example: CSE-A"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="slotsPerDay">Periods per day</label>
+          <input
+            id="slotsPerDay"
+            type="number"
+            min="1"
+            max="10"
+            class="student-input"
+            value="6"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="subjectsInput">Subjects (one per line)</label>
+          <textarea
+            id="subjectsInput"
+            class="generator-textarea"
+            placeholder="Maths&#10;Physics&#10;Chemistry&#10;English"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="student-submit">
+          Generate Timetable
+        </button>
+      </form>
+
+      <section id="resultSection" class="result-section hidden">
+        <div class="result-actions">
+          <button id="downloadCsvBtn" type="button" class="secondary-btn">
+            Download CSV
+          </button>
+          <button id="printBtn" type="button" class="secondary-btn">
+            Print
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table id="timetableTable" class="timetable-table"></table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="faculty-timetable.js"></script>
+</body>
+</html>
